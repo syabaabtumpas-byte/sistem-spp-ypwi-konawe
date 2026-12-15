@@ -10,6 +10,7 @@ import { ReceiptModal } from './components/ReceiptModal';
 import { SettingsModal } from './components/SettingsModal';
 import { AuthModal } from './components/AuthModal';
 import { LoginPage } from './components/LoginPage';
+import { InstallPrompt } from './components/InstallPrompt';
 import { UserProfilePage } from './components/UserProfilePage';
 import { storage } from './services/storage';
 import { getCloudClient, isCloudEnabled, startCloudSync, stopCloudSync } from './services/cloud';
@@ -157,6 +158,7 @@ export default function App() {
   // 1. IF NOT LOGGED IN AND NOT IN PUBLIC PARENT PORTAL -> SHOW MANDATORY LOGIN SCREEN!
   if (!currentUser && !isParentPortalPublicMode) {
     return (
+      <>
       <LoginPage
         settings={settings}
         onLoginSuccess={(user) => {
@@ -174,6 +176,8 @@ export default function App() {
           setActiveTab('portal');
         }}
       />
+      <InstallPrompt />
+    </>
     );
   }
 
@@ -234,6 +238,7 @@ export default function App() {
             onClose={() => setViewingReceipt(null)}
           />
         )}
+        <InstallPrompt />
       </div>
     );
   }
@@ -373,6 +378,8 @@ export default function App() {
           }}
         />
       )}
+
+      <InstallPrompt />
 
       {/* MODAL: Authentication & Role Switcher */}
       {isAuthOpen && (
